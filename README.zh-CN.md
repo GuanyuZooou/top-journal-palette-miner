@@ -4,19 +4,20 @@
 
 > 提取配色逻辑，而不只是颜色代码。
 
-Top-Journal Palette Miner 是一套面向智能体的工作流及 Python 工具，用于逆向分析科学图表的“配色语法”。它能够识别候选结构中性色、数据色、深色锚点、低占比强调色及其近似面积比例，并帮助用户将这些信息转化为可复用、兼顾可访问性的科学可视化配色系统。
-
-本项目不是为了复制期刊图像，而是为了把优秀图表背后的视觉决策变得明确、可审查、可复用。
-
-![三类科学图表汇聚为可复用配色系统的原创拼贴主视觉](examples/hero-palette-intelligence.png)
+准备论文图表时，如果看到一张清楚又好看的参考图，可以用 Palette Lab 拆解它的配色：哪些颜色表示数据，哪些用在坐标轴和背景，哪些在提示重点。然后为自己的图整理一份可复核的配色方案。
 
 ## 试试 Palette Lab
 
-[**打开在线 Palette Lab**](https://guanyuzooou.github.io/top-journal-palette-miner/) · [查看开放许可期刊案例](#开放许可期刊案例) · [使用命令行](#快速开始)
+[**打开中文版 Palette Lab**](https://guanyuzooou.github.io/top-journal-palette-miner/?lang=zh-CN) · [浏览案例](https://guanyuzooou.github.io/top-journal-palette-miner/?lang=zh-CN#examples) · [使用命令行](#快速开始)
 
-上传或拖入一张栅格图，调整候选颜色数量，点击色块查看其对比度，并导出 JSON 或 CSS 配色记录。实验室是纯静态、本地运行的：图像不会离开浏览器标签页。它默认使用项目原创图，而不是期刊图。
+- **分析一张图的配色（Inspect）。** 从内置示例开始，或选择自己的图片。查看候选色、估计像素占比、可能用途和白底对比度，还可以复制 HEX 或导出 JSON、CSS。
+- **为自己的图表找配色（Transfer）。** 添加参考图和自己的图，填写要区分的系列数和想突出的内容。检查建议的用色方案，下载文字报告、JSON 或 CSS，再到自己的绘图工具中应用。
 
-**Transfer Lab（v0.3a）** 新增可解释的第二种模式：上传参考图与目标图，填写图形类型、重要数据系列数量和可选的强调意图，即可导出确定性的颜色角色分配、映射、简化建议、可访问性提示、`transfer.json`、可读报告和 CSS 变量。它不会自动重绘或重新上色，也不会声称能从像素中推断科学重要性。
+图片只在浏览器内处理。操作中可切换简体中文和英文，当前工具、图片、设置和结果会保留。文字报告使用当前语言，JSON 字段、色彩角色标识和 CSS 变量保持稳定。
+
+![原创合成折线图，用不同颜色和标记形状区分两个条件](examples/gallery/trajectory-study.png)
+
+这张原创合成图用蓝色圆点和珊瑚色方块区分两组数据，深灰色留给坐标轴和标签。可以打开[在线案例](https://guanyuzooou.github.io/top-journal-palette-miner/?lang=zh-CN#examples)，比较图表原本的设计用色和从像素提取到的候选色。
 
 ## 它有什么不同
 
@@ -82,7 +83,7 @@ python skills/top-journal-palette-miner/scripts/mine_palette.py examples/synthet
 python skills/top-journal-palette-miner/scripts/analyze_panels.py examples/gallery-overview.png --output-dir panel-output
 ```
 
-请在仓库根目录运行这些命令。最后一条命令会生成：
+请在仓库根目录运行这些命令。配色提取命令生成以下文件：
 
 - `output/palette.json`：适合程序读取的候选颜色和提取元数据；
 - `output/palette.csv`：适合进一步分析或导入表格软件的数据表；
