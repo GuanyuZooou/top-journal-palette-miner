@@ -9,6 +9,12 @@ permissions:
   contents: read
 
 jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/test_palette_core.cjs
+
   test:
     runs-on: ubuntu-latest
     strategy:

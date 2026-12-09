@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "examples/gallery/**"
+      - "examples/licensed-figures/**/source-figure.*"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -27,10 +29,19 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Stage the site and its gallery images
+        run: |
+          mkdir -p _site/assets/gallery
+          cp -R docs/. _site/
+          cp examples/gallery/*.png _site/assets/gallery/
+          for image in examples/licensed-figures/*/source-figure.*; do
+            install -D "$image" "_site/assets/${image#examples/}"
+          done
+
       - name: Upload Palette Lab
         uses: actions/upload-pages-artifact@v4
         with:
-          path: "./docs"
+          path: "./_site"
 
   deploy:
     needs: build

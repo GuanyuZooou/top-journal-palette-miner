@@ -4,19 +4,20 @@
 
 > Extract the colour logic, not just the colour codes.
 
-Top-Journal Palette Miner is an agent-ready workflow and Python utility for reverse-engineering the colour grammar of scientific figures. It identifies candidate structural neutrals, data colours, dark anchors, rare accents, and approximate area shares, then helps translate them into reusable, accessible scientific-visualisation systems.
-
-The aim is not to copy journal artwork. It is to make strong visual decisions explicit, reviewable, and reusable.
-
-![Original collage showing three scientific figure types mapped into a reusable palette system](examples/hero-palette-intelligence.png)
+Preparing a figure for a paper? Palette Lab helps you see how a reference figure uses colour for data, axes and emphasis, then plan colours for a figure of your own.
 
 ## Try Palette Lab
 
-[**Try the live Palette Lab**](https://guanyuzooou.github.io/top-journal-palette-miner/) · [See the licensed cases](#openly-licensed-publication-case-studies) · [Use the CLI](#quick-start)
+[**Open Palette Lab**](https://guanyuzooou.github.io/top-journal-palette-miner/?lang=en) · [Explore the gallery](https://guanyuzooou.github.io/top-journal-palette-miner/?lang=en#examples) · [Use the CLI](#quick-start)
 
-Upload or drop a raster figure, adjust the number of candidate colours, click a swatch to inspect its contrast, and export a JSON or CSS palette record. The lab is static and local-only: the image never leaves the browser tab. It starts with an original project figure, not a journal image.
+- **Analyse a figure (Inspect).** Start with the bundled example or choose an image. See the extracted colours, how much area they cover, their possible uses and how they contrast with white. Copy a HEX value or export JSON and CSS.
+- **Find colours for your figure (Transfer).** Add a reference and your own figure, then specify how many series need distinct colours and what you want to highlight. Review the proposed uses and download a plain-language report, JSON or CSS. Apply the plan in your own plotting tool.
 
-**Transfer Lab (v0.3a)** adds an explainable second mode: upload a reference and target figure, state the target figure type, important-series count, and optional emphasis intent, then export a deterministic role allocation, mapping, simplification notes, accessibility notes, `transfer.json`, a readable report, and CSS variables. It does not recolour or redraw figures, and it never claims to infer scientific importance from pixels.
+Images are processed in your browser. Switch between English and Simplified Chinese during a session to keep the active tool, images, settings and results. The text report follows the selected language. JSON field names, role identifiers and CSS variables remain stable.
+
+![Original synthetic line chart with two colour-coded conditions and distinct marker shapes](examples/gallery/trajectory-study.png)
+
+This original synthetic line chart uses blue circles and coral squares for the two conditions, with dark neutral ink for axes and labels. [Analyse the gallery examples](https://guanyuzooou.github.io/top-journal-palette-miner/?lang=en#examples) to compare deliberate design choices with the candidates extracted from pixels.
 
 ## Why it is different
 
@@ -82,7 +83,7 @@ python skills/top-journal-palette-miner/scripts/mine_palette.py examples/synthet
 python skills/top-journal-palette-miner/scripts/analyze_panels.py examples/gallery-overview.png --output-dir panel-output
 ```
 
-Run these commands from the repository root. The final command creates:
+Run these commands from the repository root. The palette command writes these files:
 
 - `output/palette.json`: machine-readable candidates and extraction metadata;
 - `output/palette.csv`: a compact table for analysis or spreadsheet use;
